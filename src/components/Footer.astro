@@ -1,0 +1,12 @@
+<footer class="mt-20 text-black dark:text-white">
+  <p>
+    © <span id="year">{new Date().getFullYear()}</span> Michael Wiradharma. All
+    rights reserved.
+  </p>
+</footer>
+
+<script>
+  // The page is static, so keep the year current between builds.
+  const year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+</script>

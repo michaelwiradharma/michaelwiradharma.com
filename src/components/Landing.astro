@@ -1,0 +1,40 @@
+---
+import Socials from "./Socials.astro";
+---
+
+<div class="container flex flex-col items-center">
+  <div class="grid md:grid-cols-3 my-40">
+    <div class="col-span-2 px-4">
+      <div class="flex gap-4">
+        <h1 class="text-5xl my-4">
+          Greetings, I'm<br />Michael Wiradharma.
+        </h1>
+      </div>
+      <p class="text-xl pr-20">
+        I'm a software developer who recently graduated from the University
+        of California, Berkeley with a Bachelor's in Electrical Engineering
+        and Computer Science{" "}
+        <strong>(EECS)</strong>. My passion is solving technical challenges
+        and creating impactful solutions through software development.
+      </p>
+      <p class="text-lg pr-20 my-4">
+        Skills:<span class="ml-2">React, Node.js, Python, SQL</span>
+      </p>
+      <div class="my-12">
+        <Socials />
+      </div>
+    </div>
+    <div class="col-span-1 hidden md:block md:h-[615px]">
+      <img
+        src="/michael.jpg"
+        alt="Michael Wiradharma"
+        class="rounded-xl shadow-lg"
+      />
+    </div>
+  </div>
+  <div class="mb-20">
+    <a href="#work-experience" class="inline-block">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="gray" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </a>
+  </div>
+</div>

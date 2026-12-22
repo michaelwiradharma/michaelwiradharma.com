@@ -1,0 +1,21 @@
+@import "tailwindcss" source("../");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind 3 values, so the colors match the original site exactly. */
+@theme {
+  --color-cyan-800: #155e75;
+  --color-gray-700: #374151;
+  --color-neutral-900: #171717;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Tailwind 4 no longer sets this by default. */
+  button {
+    cursor: pointer;
+  }
+}

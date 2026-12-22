@@ -1,0 +1,18 @@
+---
+import DarkModeToggle from "./DarkModeToggle.astro";
+import Logo from "./Logo.astro";
+---
+
+<header class="sticky bg-white dark:bg-neutral-900 top-0 mb-8 py-4">
+  <div class="container mx-auto">
+    <div class="flex flex-row justify-between">
+      <Logo />
+      <div class="flex flex-row gap-4 items-center">
+        <a href="/#work-experience">
+          <h1 class="text-xl my-4 dark:text-white">Work</h1>
+        </a>
+        <DarkModeToggle />
+      </div>
+    </div>
+  </div>
+</header>
