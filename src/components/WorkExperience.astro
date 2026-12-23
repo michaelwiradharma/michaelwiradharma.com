@@ -1,3 +1,7 @@
+---
+import CompanyLogo from "./CompanyLogo.astro";
+---
+
 <div>
   <h1 class="text-3xl my-4" id="work-experience">
     Work Experience
@@ -10,7 +14,7 @@
           <h1 class="text-2xl my-4">MulaiCoding - Software Engineer</h1>
           <p class="text-lg pr-20 my-4">
             San Francisco Bay Area,{" "}
-            <span class="italic text-gray-700">
+            <span class="italic text-gray-700 dark:text-gray-400">
               January 2024 - January 2025
             </span>
           </p>
@@ -41,20 +45,15 @@
         </div>
       </div>
     </div>
-    <div class="col-span-1"></div>
-    <img
-      class="col-span-1"
-      alt="MulaiCoding"
-      src="/mulaicoding.png"
-      height="400"
-    />
+    <div class="hidden md:block"></div>
+    <CompanyLogo src="/mulaicoding.png" alt="MulaiCoding" class="bg-[#1b1515]" />
 
     {/* Kevala */}
     <div class="col-span-2 px-4">
       <h1 class="text-2xl mt-4">Kevala - Software Engineer Intern</h1>
       <p class="text-lg pr-20 mb-2">
         San Francisco, California,{" "}
-        <span class="italic text-gray-700">
+        <span class="italic text-gray-700 dark:text-gray-400">
           July 2024 - December 2024
         </span>
       </p>
@@ -75,13 +74,8 @@
         </li>
       </ol>
     </div>
-    <div class="col-span-1"></div>
-    <img
-      class="col-span-1"
-      alt="Kevala"
-      src="/kevala.png"
-      height="400"
-    />
+    <div class="hidden md:block"></div>
+    <CompanyLogo src="/kevala.png" alt="Kevala" />
 
     {/* FeedLoop AI */}
     {/* Kevala */}
@@ -91,7 +85,7 @@
       </h1>
       <p class="text-lg pr-20 mb-2">
         Jakarta, Indonesia,{" "}
-        <span class="italic text-gray-700">
+        <span class="italic text-gray-700 dark:text-gray-400">
           May 2023 - August 2023
         </span>
       </p>
@@ -110,12 +104,7 @@
         </li>
       </ol>
     </div>
-    <div class="col-span-1"></div>
-    <img
-      class="col-span-1"
-      alt="Feedloop AI"
-      src="/feedloopai.png"
-      height="400"
-    />
+    <div class="hidden md:block"></div>
+    <CompanyLogo src="/feedloopai.png" alt="Feedloop AI" />
   </div>
 </div>
