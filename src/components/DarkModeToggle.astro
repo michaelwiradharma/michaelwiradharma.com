@@ -6,8 +6,19 @@
 </button>
 
 <script>
-  document.getElementById("theme-toggle")?.addEventListener("click", () => {
+  function toggleTheme() {
     const dark = document.documentElement.classList.toggle("dark");
     localStorage.setItem("theme", dark ? "dark" : "light");
+  }
+
+  document.getElementById("theme-toggle")?.addEventListener("click", () => {
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduceMotion) {
+      toggleTheme();
+      return;
+    }
+    // Crossfade the whole page at once, so no part changes ahead of the rest.
+    // "ready" rejects when a quick second click skips the fade; that is fine.
+    document.startViewTransition(toggleTheme).ready.catch(() => {});
   });
 </script>
