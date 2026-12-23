@@ -7,6 +7,42 @@ import CompanyLogo from "./CompanyLogo.astro";
     Work Experience
   </h1>
   <div class="grid md:grid-cols-4 gap-y-8">
+    {/* Glean */}
+    <div class="col-span-2 px-4">
+      <h1 class="text-2xl mt-4">Glean - Software Engineer</h1>
+      <p class="text-lg pr-20 mb-2">
+        San Francisco, California,{" "}
+        <span class="italic text-gray-700 dark:text-gray-400">
+          April 2025 - Present
+        </span>
+      </p>
+      <ol class="list-disc list-outside ml-6 gap-2 text-lg">
+        <li>
+          Full stack software engineer on Glean Assistant, building the
+          enterprise AI coworker and the context layer behind it, which brings
+          together a company's tools and knowledge so AI understands how the
+          business works.
+        </li>
+        <li>
+          Designed and built an AI-first deep research tool that turns
+          unstructured enterprise data into structured, enriched data, boosting
+          customer productivity by over 50%.
+        </li>
+        <li>
+          Previously worked on Glean's search platform, running 500+
+          single-tenant OpenSearch instances on Kubernetes with p90 latencies
+          under 200ms. Automated upgrades with Airflow, cutting manual
+          engineering effort by 66%.
+        </li>
+      </ol>
+    </div>
+    <div class="hidden md:block"></div>
+    <CompanyLogo
+      src="/glean.svg"
+      alt="Glean"
+      imgClass="w-3/4 dark:brightness-0 dark:invert"
+    />
+
     {/* MulaiCoding */}
     <div class="col-span-2 px-4">
       <div class="flex gap-4">
@@ -46,7 +82,12 @@ import CompanyLogo from "./CompanyLogo.astro";
       </div>
     </div>
     <div class="hidden md:block"></div>
-    <CompanyLogo src="/mulaicoding.png" alt="MulaiCoding" class="bg-[#1b1515]" />
+    <CompanyLogo
+      src="/mulaicoding.png"
+      alt="MulaiCoding"
+      class="bg-[#1b1515] dark:bg-neutral-800"
+      imgClass="w-3/4 dark:mix-blend-lighten"
+    />
 
     {/* Kevala */}
     <div class="col-span-2 px-4">
@@ -105,6 +146,10 @@ import CompanyLogo from "./CompanyLogo.astro";
       </ol>
     </div>
     <div class="hidden md:block"></div>
-    <CompanyLogo src="/feedloopai.png" alt="Feedloop AI" />
+    <CompanyLogo
+      src="/feedloopai.png"
+      alt="Feedloop AI"
+      imgClass="w-3/4 dark:invert"
+    />
   </div>
 </div>
