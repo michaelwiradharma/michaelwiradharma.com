@@ -1,3 +1,8 @@
 # Supply-chain safety: refuse any package version (direct or transitive)
 # published less than 7 days ago. Keep in step with .github/dependabot.yml.
 minimumReleaseAge: 10080
+
+# These packages work without their install scripts.
+allowBuilds:
+  esbuild: false
+  workerd: false
