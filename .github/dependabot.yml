@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: "npm" # also covers pnpm
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Matches minimumReleaseAge in pnpm-workspace.yaml.
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
