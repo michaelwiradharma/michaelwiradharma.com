@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "michaelwiradharma-com",
+  "compatibility_date": "2026-12-01",
+  // Static files only; there is no Worker script.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Serve only from the domains below, not from workers.dev.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "michaelwiradharma.com", "custom_domain": true },
+    { "pattern": "www.michaelwiradharma.com", "custom_domain": true }
+  ]
+}
