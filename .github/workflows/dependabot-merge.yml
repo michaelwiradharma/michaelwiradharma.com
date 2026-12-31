@@ -1,0 +1,57 @@
+# Merges a Dependabot PR by itself only when it is low-risk: npm packages (not Actions), every update
+# in it a patch release, tests passed on its exact latest commit, and nobody else has pushed to it.
+# Everything else (minor, major, Actions) waits for a human. Cloudflare deploys the merge like any push.
+#
+# Runs after "Check" finishes, from main's copy of this file, and never checks out or runs PR code;
+# it only reads the PR's metadata from the API.
+name: Dependabot merge
+
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write       # merge
+      pull-requests: write  # merge
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+    steps:
+      - name: Merge if it's npm patch updates only
+        run: |
+          set -euo pipefail
+          case "$HEAD_BRANCH" in
+            dependabot/npm_and_yarn/*) ;;
+            *) echo "Not an npm update ($HEAD_BRANCH); leaving it for review."; exit 0 ;;
+          esac
+
+          pr=$(gh pr list --head "$HEAD_BRANCH" --state open --json number,author,headRefOid \
+            --jq ".[] | select(.author.login == \"app/dependabot\" and .headRefOid == \"$HEAD_SHA\") | .number")
+          if [ -z "$pr" ]; then echo "No open Dependabot PR at the tested commit; skipping."; exit 0; fi
+
+          # Every commit on the PR must be Dependabot's (no one pushed extra changes onto the branch).
+          others=$(gh pr view "$pr" --json commits --jq '[.commits[].authors[].login | select(. != "dependabot[bot]")] | length')
+          if [ "$others" != "0" ]; then echo "PR #$pr has non-Dependabot commits; leaving it for review."; exit 0; fi
+
+          # Dependabot lists each update's type in its commit message; all must be semver-patch.
+          types=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA" --jq .commit.message | sed -n 's/^ *update-type: *//p')
+          if [ -z "$types" ] || echo "$types" | grep -qv '^version-update:semver-patch$'; then
+            echo "PR #$pr is not patch-only:"; echo "$types"; exit 0
+          fi
+
+          gh pr merge "$pr" --squash --match-head-commit "$HEAD_SHA"
+          echo "MERGED=1" >> "$GITHUB_ENV"
+
